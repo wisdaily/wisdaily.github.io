@@ -63,8 +63,17 @@ export function lireEtat(brut) {
   // Les notifications ne concernent que cet appareil : elles ne suivent pas dans un transfert.
   const notifs = lireNotifs(d?.notifs);
   const notifsProposees = d?.notifsProposees === true;
-  return { likes, themes: themes.length ? themes : null, style, langue, graine, ...(quiz && { quiz }), ...(Object.keys(scores).length && { scores }), ...(profil && { profil }), ...(notifs && { notifs }), ...(notifsProposees && { notifsProposees }) };
+  // Les derniers jours lus (ou écartés), pour ne proposer l'édition d'hier qu'à qui l'a ratée.
+  const lus = Array.isArray(d?.lus) ? d.lus.filter((j) => /^\d{4}-\d{2}-\d{2}$/.test(j)) : [];
+  return { likes, themes: themes.length ? themes : null, style, langue, graine, ...(lus.length && { lus }), ...(quiz && { quiz }), ...(Object.keys(scores).length && { scores }), ...(profil && { profil }), ...(notifs && { notifs }), ...(notifsProposees && { notifsProposees }) };
 }
+
+export const jourAvant = (date) => new Date(Date.parse(`${date}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+
+export const marquerLu = (etat, date) => (etat.lus?.includes(date) ? etat : { ...etat, lus: [...(etat.lus ?? []), date].sort().slice(-5) });
+
+// Une partie de quiz jouée ce jour-là, même sur un autre appareil, vaut lecture.
+export const veilleRatee = (etat, date) => !etat.lus?.includes(date) && etat.scores?.[date] === undefined;
 
 // La date ne suffit pas : une édition relancée le même jour peut changer de sujet.
 export const cle = (date, section) => `${date}|${section.id}|${section.titre}`;
@@ -105,9 +114,9 @@ export function codeCourt(saisie) {
 const passer = async (octets, flux) =>
   new Uint8Array(await new Response(new Blob([octets]).stream().pipeThrough(flux)).arrayBuffer());
 
-export async function ecrireCode({ likes, themes, style, langue, graine, scores, profil }) {
+export async function ecrireCode({ likes, themes, style, langue, graine, scores, profil, lus }) {
   // Les points suivent ; la partie en cours, trop longue, reste sur l'appareil.
-  const donnees = new TextEncoder().encode(JSON.stringify({ likes, themes, style, langue, graine, scores, profil }));
+  const donnees = new TextEncoder().encode(JSON.stringify({ likes, themes, style, langue, graine, scores, profil, lus }));
   let binaire = '';
   for (const o of await passer(donnees, new CompressionStream('deflate-raw'))) binaire += String.fromCharCode(o);
   return `GK1.${btoa(binaire).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')}`;
@@ -134,7 +143,8 @@ export function fusionner(actuel, recu) {
   likes.sort((a, b) => String(a.ajoute).localeCompare(String(b.ajoute)));
   // Pour un même jour, les points de cet appareil l'emportent : on ne rejoue pas en important.
   const scores = { ...recu.scores, ...actuel.scores };
-  return { ...recu, likes, graine: recu.graine || actuel.graine, ...(actuel.quiz && { quiz: actuel.quiz }), ...(actuel.notifs && { notifs: actuel.notifs }), ...(actuel.notifsProposees && { notifsProposees: true }), ...(!recu.profil && actuel.profil && { profil: actuel.profil }), ...(Object.keys(scores).length && { scores }) };
+  const lus = [...new Set([...(recu.lus ?? []), ...(actuel.lus ?? [])])].sort().slice(-5);
+  return { ...recu, likes, graine: recu.graine || actuel.graine, ...(lus.length && { lus }), ...(actuel.quiz && { quiz: actuel.quiz }), ...(actuel.notifs && { notifs: actuel.notifs }), ...(actuel.notifsProposees && { notifsProposees: true }), ...(!recu.profil && actuel.profil && { profil: actuel.profil }), ...(Object.keys(scores).length && { scores }) };
 }
 
 const numeroDuJour = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);

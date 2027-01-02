@@ -109,6 +109,19 @@ nav a {
 .faits-divers { --teinte: #d9534f; }
 .question { --teinte: #2f5fd0; }
 #fin { text-align: center; color: var(--doux); }
+#fin .discret { min-height: 2.75rem; padding: 0 1rem; font-size: .88rem; }
+/* « Tu as raté les infos d'hier ? » : la note en tête du fil, puis la barre de retour. */
+.rattrapage { display: flex; align-items: stretch; margin-bottom: .65rem; border-radius: .9rem; background: color-mix(in srgb, var(--accent) 13%, var(--fond)); }
+.rattrapage button { border: 0; background: transparent; color: var(--texte); }
+.rattrapage .ouvrir { display: flex; flex: 1; align-items: center; gap: .6rem; min-width: 0; padding: .6rem 0 .6rem .9rem; text-align: left; }
+.ouvrir > :first-child { flex: 1; min-width: 0; }
+.ouvrir strong { display: block; font-size: .93rem; line-height: 1.35; }
+.apercu { display: block; overflow: hidden; color: var(--doux); font-size: .8rem; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.fleche { color: var(--accent); font-size: 1.5rem; line-height: 1; }
+.rattrapage .fermer { min-width: 2.75rem; color: var(--doux); font-size: 1.2rem; }
+.retour-jour { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 2.75rem; margin-bottom: .65rem; padding: .4rem .9rem; border: 0; border-radius: .9rem; background: var(--accent); color: var(--fond); font-size: .9rem; }
+.retour-jour > :first-child { font-weight: 700; }
+.retour-jour > :last-child { font-size: .78rem; }
 [hidden] { display: none !important; }
 button { font: inherit; cursor: pointer; }
 /* Barre flottante façon iOS : effet verre, réduite aux icônes pendant la lecture. */

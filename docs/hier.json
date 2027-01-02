@@ -1,0 +1,490 @@
+{
+  "date": "2027-01-01",
+  "sections": [
+    {
+      "id": "societe",
+      "titre": "Timbre et retraites : du neuf",
+      "texte": "Depuis ce 1er janvier, le timbre vert passe de 1,52 à 1,67 euro. Les retraites de base, elles, sont revalorisées de 1,8 %, avec un premier versement augmenté le 9 février.",
+      "plus": "En moyenne, les tarifs du courrier et des colis montent de 6,73 %. Autre nouveauté : le barème de l’impôt sur le revenu est relevé de 2,2 %, et la première tranche non imposable atteint 11 855 euros par part, contre 11 600 euros en 2026.",
+      "source": {
+        "nom": "franceinfo",
+        "url": "https://www.franceinfo.fr/economie/pouvoir-achat/thermostat-obligatoire-dans-les-logements-neufs-hausse-du-prix-du-gaz-revalorisation-des-pensions-de-retraite-ce-qui-change-en-janvier_8338436.html"
+      },
+      "en": {
+        "titre": "Stamps and pensions change",
+        "texte": "Since 1 January, France’s “green” stamp has risen from 1.52 to 1.67 euros. Basic pensions are up 1.8%, with the first increased payment on 9 February.",
+        "plus": "On average, letter and parcel rates are rising 6.73%. The income tax brackets are also raised by 2.2%, and the first tax-free band now reaches 11,855 euros per household share, against 11,600 euros in 2026.",
+        "quiz": {
+          "question": "What colour is the French stamp that rose from 1.52 to 1.67 euros in January 2027?",
+          "choix": [
+            "Green",
+            "Red",
+            "Blue",
+            "Yellow"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "De quelle couleur est le timbre passé de 1,52 à 1,67 euro en janvier 2027 ?",
+        "choix": [
+          "Vert",
+          "Rouge",
+          "Bleu",
+          "Jaune"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "faits-divers",
+      "titre": "Un chien sauvé d’un gouffre",
+      "texte": "Mercredi 30 décembre, à Cuges-les-Pins (Bouches-du-Rhône), des pompiers ont remonté un chien de chasse tombé dans un gouffre d’environ 20 mètres, en pleine pinède. Il s’en tire avec une légère blessure à une patte.",
+      "plus": "Les secours, alertés à 10h15, n’ont mis que quelques minutes à intervenir. Les circonstances de la chute restent inconnues. Le 17 décembre, à Signes, dans le Var, il avait fallu 30 heures pour extraire un setter d’une situation semblable.",
+      "source": {
+        "nom": "France 3 Provence-Alpes",
+        "url": "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/bouches-du-rhone/marseille/une-histoire-qui-finit-bien-un-chien-de-chasse-tombe-dans-un-gouffre-a-20-metres-de-profondeur-sauve-par-les-pompiers-3473687.html"
+      },
+      "en": {
+        "titre": "Dog rescued from a chasm",
+        "texte": "On Wednesday 30 December in Cuges-les-Pins, near Marseille, firefighters brought up a hunting dog that had fallen into a chasm about 20 metres deep in a pine wood. It escaped with a slightly injured paw.",
+        "plus": "Rescuers, alerted at 10:15, needed only a few minutes. How the dog fell is unknown. On 17 December in Signes, in the Var, it had taken 30 hours to get a setter out of a similar spot.",
+        "quiz": {
+          "question": "About how deep was the chasm from which a hunting dog was rescued in Cuges-les-Pins?",
+          "choix": [
+            "20 metres",
+            "5 metres",
+            "60 metres",
+            "100 metres"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "De quelle profondeur, environ, un chien de chasse a-t-il été sauvé à Cuges-les-Pins ?",
+        "choix": [
+          "20 mètres",
+          "5 mètres",
+          "60 mètres",
+          "100 mètres"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "inventions",
+      "titre": "Le Velcro, né d’une balade",
+      "texte": "Dans les années 1940, au retour de la chasse, l’ingénieur suisse George de Mestral décroche des fruits de bardane collés à ses habits et à son chien. Au microscope, il voit de minuscules crochets : l’idée du Velcro est là.",
+      "plus": "Le nom associe « velours » et « crochet ». Les premiers essais en coton déçoivent ; le nylon et le polyester feront l’affaire après plusieurs années de travail. En 1968, les missions Apollo l’utilisent sur les combinaisons et les sacs d’échantillons.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Velcro"
+      },
+      "en": {
+        "titre": "Velcro, born of a walk",
+        "texte": "In the 1940s, back from hunting, Swiss engineer George de Mestral pulled burdock burrs off his clothes and his dog. Under a microscope he saw tiny hooks: the idea for Velcro was born.",
+        "plus": "The name combines the French words “velours” (velvet) and “crochet” (hook). Early cotton versions disappointed; nylon and polyester worked after several years of effort. In 1968 the Apollo missions used it on spacesuits and sample bags.",
+        "quiz": {
+          "question": "Which plant inspired the invention of Velcro?",
+          "choix": [
+            "Burdock",
+            "Nettle",
+            "Ivy",
+            "Sea holly"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quelle plante a inspiré l’invention du Velcro ?",
+        "choix": [
+          "La bardane",
+          "L’ortie",
+          "Le lierre",
+          "Le chardon bleu"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "nature",
+      "titre": "L’axolotl répare son corps",
+      "texte": "Cette salamandre mexicaine au drôle de sourire sait reconstituer un œil manquant, et même certaines parties de son cerveau. Autre particularité : elle garde souvent toute sa vie ses branchies de larve.",
+      "plus": "Ce maintien de la forme juvénile s’appelle la néoténie. L’animal vit naturellement dans la région de Xochimilco, près de Mexico. Très répandu en aquarium et en laboratoire, il est pourtant classé en danger critique d’extinction dans la nature.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Axolotl"
+      },
+      "en": {
+        "titre": "The self-repairing axolotl",
+        "texte": "This Mexican salamander with a curious smile can rebuild a missing eye, and even parts of its brain. Another oddity: it often keeps its larval gills all its life.",
+        "plus": "Keeping a juvenile form is called neoteny. The animal lives naturally in the Xochimilco area near Mexico City. Common in aquariums and laboratories, it is nevertheless listed as critically endangered in the wild.",
+        "quiz": {
+          "question": "Which country does the axolotl come from?",
+          "choix": [
+            "Mexico",
+            "Japan",
+            "Madagascar",
+            "Australia"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "De quel pays l’axolotl est-il originaire ?",
+        "choix": [
+          "Le Mexique",
+          "Le Japon",
+          "Madagascar",
+          "L’Australie"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "immobilier",
+      "titre": "Neuf : adieu la chaudière gaz",
+      "texte": "Depuis ce 1er janvier, les nouvelles constructions de logements ne peuvent plus intégrer de chaudière au gaz, même en appoint d’un autre système de chauffage.",
+      "plus": "La mesure fait partie du plan du gouvernement pour électrifier le pays et réduire sa dépendance aux énergies fossiles. Des exceptions sont prévues, notamment pour les systèmes de secours et certains raccordements à des réseaux de chaleur.",
+      "source": {
+        "nom": "France 3 Corse",
+        "url": "https://france3-regions.franceinfo.fr/corse/corse-du-sud/ajaccio/prix-de-l-energie-montant-des-aides-logement-ce-qui-change-en-corse-a-partir-du-1er-janvier-3472490.html"
+      },
+      "en": {
+        "titre": "New homes: no more gas boilers",
+        "texte": "Since 1 January, new housing in France can no longer include a gas boiler, not even as a back-up to another heating system.",
+        "plus": "The measure is part of the government’s plan to electrify the country and reduce its reliance on fossil fuels. There are exceptions, notably for emergency systems and some connections to district heating networks.",
+        "quiz": {
+          "question": "Which equipment has been barred from new homes in France since January 2027?",
+          "choix": [
+            "Gas boilers",
+            "Heat pumps",
+            "Electric radiators",
+            "Solar water heaters"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quel équipement est écarté des logements neufs en France depuis janvier 2027 ?",
+        "choix": [
+          "La chaudière au gaz",
+          "La pompe à chaleur",
+          "Le radiateur électrique",
+          "Le chauffe-eau solaire"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "bourse",
+      "titre": "CAC 40 : +2,8 % en 2026",
+      "texte": "La Bourse de Paris a terminé 2026 en hausse de 2,80 %, à 8 377,92 points. C’est bien moins que Francfort (plus de 8 %), Londres (plus de 10 %) ou Milan (environ 15 %).",
+      "plus": "Le luxe a lourdement reculé : LVMH perd 43 % et Kering 51 %. L’Oréal, en hausse de 23 %, est devenu en septembre la première capitalisation de Paris. Le record de clôture de l’indice date du 10 août, à 8 726,03 points.",
+      "source": {
+        "nom": "MoneyVox (AFP)",
+        "url": "https://www.moneyvox.fr/bourse/actualites/111947/cac-40-hausse-modeste-en-2026-pour-la-bourse-de-paris-loin-derriere-ses-voisins-en-europe"
+      },
+      "en": {
+        "titre": "CAC 40: up 2.8% in 2026",
+        "texte": "The Paris stock market ended 2026 up 2.80%, at 8,377.92 points. That is far less than Frankfurt (over 8%), London (over 10%) or Milan (about 15%).",
+        "plus": "Luxury fell heavily: LVMH lost 43% and Kering 51%. L’Oréal, up 23%, became the largest company by market value in Paris in September. The index’s record close dates from 10 August, at 8,726.03 points.",
+        "quiz": {
+          "question": "Which company became the largest by market value on the Paris stock exchange in 2026?",
+          "choix": [
+            "L’Oréal",
+            "LVMH",
+            "Hermès",
+            "TotalEnergies"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quelle entreprise est devenue en 2026 la première capitalisation de la Bourse de Paris ?",
+        "choix": [
+          "L’Oréal",
+          "LVMH",
+          "Hermès",
+          "TotalEnergies"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "histoire",
+      "titre": "2002 : l’euro dans les poches",
+      "texte": "Le 1er janvier 2002, à minuit, les billets et les pièces en euros entrent en circulation. Francs, marks ou pesetas vivent leurs dernières semaines : il faut désormais compter autrement.",
+      "plus": "L’euro existait déjà depuis 1999, mais seulement pour les virements et les comptes. Douze pays ont adopté les nouvelles espèces en 2002. En France, un euro valait 6,55957 francs.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Euro"
+      },
+      "en": {
+        "titre": "2002: euros in pockets",
+        "texte": "At midnight on 1 January 2002, euro notes and coins came into circulation. Francs, marks and pesetas were in their final weeks: people had to count differently.",
+        "plus": "The euro had existed since 1999, but only for transfers and accounts. Twelve countries adopted the new cash in 2002. In France, one euro was worth 6.55957 francs.",
+        "quiz": {
+          "question": "In which year did euro notes and coins come into circulation?",
+          "choix": [
+            "2002",
+            "1999",
+            "2000",
+            "2005"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "En quelle année les billets et pièces en euros sont-ils entrés en circulation ?",
+        "choix": [
+          "2002",
+          "1999",
+          "2000",
+          "2005"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "mythologie",
+      "titre": "Janus, le dieu de janvier",
+      "texte": "Si le mois s’appelle janvier, c’est à cause de Janus, dieu romain des commencements et des portes. On le représente avec deux visages : l’un regarde le passé, l’autre l’avenir.",
+      "plus": "Son temple, sur le Forum romain, restait ouvert en temps de guerre et fermé en temps de paix : il a rarement été fermé. Le dieu porte souvent une clé et un bâton, et n’a pas d’équivalent direct chez les Grecs.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Janus_(mythologie)"
+      },
+      "en": {
+        "titre": "Janus, the god of January",
+        "texte": "January owes its name to Janus, the Roman god of beginnings and doorways. He is shown with two faces: one looking at the past, the other at the future.",
+        "plus": "His temple in the Roman Forum stayed open in wartime and closed in peacetime: it was rarely closed. The god often holds a key and a staff, and has no direct Greek equivalent.",
+        "quiz": {
+          "question": "How is the Roman god Janus usually depicted?",
+          "choix": [
+            "With two faces",
+            "With a single eye",
+            "With winged feet",
+            "With a falcon’s head"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Comment le dieu romain Janus est-il le plus souvent représenté ?",
+        "choix": [
+          "Avec deux visages",
+          "Avec un seul œil",
+          "Avec des ailes aux pieds",
+          "Avec une tête de faucon"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "psychologie",
+      "titre": "L’inachevé trotte en tête",
+      "texte": "Dans les années 1920, la psychologue Bluma Zeigarnik fait faire de petites tâches à des enfants et en interrompt la moitié. Ensuite, ils se souviennent environ deux fois plus des tâches inachevées.",
+      "plus": "On parle depuis d’« effet Zeigarnik ». L’explication proposée : une tâche non terminée laisse une tension qui la garde en mémoire. Les séries exploitent un ressort voisin avec le cliffhanger, ce suspense qui coupe l’histoire en plein élan.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Effet_Zeigarnik"
+      },
+      "en": {
+        "titre": "Unfinished business sticks",
+        "texte": "In the 1920s, psychologist Bluma Zeigarnik gave children small tasks and interrupted half of them. Afterwards they recalled the unfinished ones about twice as often.",
+        "plus": "It has been called the “Zeigarnik effect” ever since. The proposed explanation: an unfinished task leaves a tension that keeps it in memory. TV series use a similar device with the cliffhanger, cutting the story in full flow.",
+        "quiz": {
+          "question": "According to the Zeigarnik effect, which tasks do we remember best?",
+          "choix": [
+            "Unfinished tasks",
+            "Successful tasks",
+            "The easiest tasks",
+            "The very first tasks"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Selon l’effet Zeigarnik, de quelles tâches se souvient-on le mieux ?",
+        "choix": [
+          "Les tâches inachevées",
+          "Les tâches réussies",
+          "Les tâches les plus faciles",
+          "Les toutes premières tâches"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "philosophie",
+      "titre": "Épictète : trier ses soucis",
+      "texte": "Ancien esclave devenu philosophe, Épictète propose de distinguer ce qui dépend de nous (nos jugements, nos désirs) de ce qui n’en dépend pas (le corps, les biens, la réputation). Un bon tri pour commencer l’année !",
+      "plus": "Ce stoïcien, né vers l’an 50, n’a rien écrit : son élève Arrien a consigné son enseignement, notamment dans le « Manuel ». Pour Épictète, ce ne sont pas les choses qui nous troublent, mais l’opinion que nous en avons. Marc Aurèle s’en est beaucoup inspiré.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/%C3%89pict%C3%A8te"
+      },
+      "en": {
+        "titre": "Epictetus: sorting worries",
+        "texte": "A former slave turned philosopher, Epictetus suggests separating what depends on us (our judgements and desires) from what does not (body, possessions, reputation). A good sorting to start the year!",
+        "plus": "This Stoic, born around the year 50, wrote nothing: his pupil Arrian recorded his teaching, notably in the “Handbook”. For Epictetus, it is not things that disturb us but our opinion of them. Marcus Aurelius drew heavily on him.",
+        "quiz": {
+          "question": "According to Epictetus, which of these depends on us?",
+          "choix": [
+            "Our judgements",
+            "Our reputation",
+            "Our possessions",
+            "Our body"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Selon Épictète, laquelle de ces choses dépend de nous ?",
+        "choix": [
+          "Nos jugements",
+          "Notre réputation",
+          "Nos biens",
+          "Notre corps"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "mot",
+      "titre": "Étrennes",
+      "texte": "Les étrennes, ce petit cadeau ou billet offert au Nouvel An, viennent du latin « strena », qui désignait un présent, puis un présage : on donnait pour porter chance.",
+      "plus": "Le mot est attesté en français depuis le XIIe siècle. Il a donné le verbe « étrenner », c’est-à-dire utiliser quelque chose pour la première fois, comme un manteau neuf. On l’emploie le plus souvent au pluriel.",
+      "source": {
+        "nom": "Wiktionnaire",
+        "url": "https://fr.wiktionary.org/wiki/%C3%A9trenne"
+      },
+      "en": {
+        "titre": "Étrennes",
+        "texte": "“Étrennes”, the small gift or banknote given in France at New Year, come from the Latin “strena”, which meant a present, then an omen: people gave to bring luck.",
+        "plus": "The word has existed in French since the 12th century. It gave the verb “étrenner”, meaning to use something for the first time, such as a new coat. It is mostly used in the plural.",
+        "quiz": {
+          "question": "Which Latin word gave the French New Year “étrennes”?",
+          "choix": [
+            "“Strena”",
+            "“Stella”",
+            "“Strata”",
+            "“Donum”"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "De quel mot latin viennent les « étrennes » du Nouvel An ?",
+        "choix": [
+          "« Strena »",
+          "« Stella »",
+          "« Strata »",
+          "« Donum »"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "jeux-video",
+      "titre": "Mario doit son nom à un loueur",
+      "texte": "Dans « Donkey Kong » (1981), le héros moustachu s’appelait Jumpman. Nintendo of America l’a ensuite rebaptisé en pensant à Mario Segale, propriétaire des entrepôts que la firme louait près de Seattle.",
+      "plus": "Sa tenue doit beaucoup aux limites techniques de l’époque : la moustache évitait de dessiner une bouche, et la casquette rouge évitait de dessiner des cheveux, qui se seraient perdus sur un fond sombre. Dans ce premier jeu, il est charpentier.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Mario_(personnage)"
+      },
+      "en": {
+        "titre": "Mario is named after a landlord",
+        "texte": "In “Donkey Kong” (1981), the moustached hero was called Jumpman. Nintendo of America later renamed him after Mario Segale, owner of the warehouses the firm rented near Seattle.",
+        "plus": "His look owes much to the technical limits of the time: the moustache avoided drawing a mouth, and the red cap avoided drawing hair, which would have vanished on a dark background. In that first game, he is a carpenter.",
+        "quiz": {
+          "question": "What was Mario called when he first appeared in “Donkey Kong”?",
+          "choix": [
+            "Jumpman",
+            "Luigi",
+            "Wario",
+            "Pauline"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Comment s’appelait Mario à ses débuts dans « Donkey Kong » ?",
+        "choix": [
+          "Jumpman",
+          "Luigi",
+          "Wario",
+          "Pauline"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "automobile",
+      "titre": "Le malus auto se durcit",
+      "texte": "Depuis ce 1er janvier, le malus CO2 frappe les voitures neuves dès 103 g/km, contre 108 en 2026. À 130 g/km, la note passe de 983 à 1 504 euros. Les voitures 100 % électriques y échappent.",
+      "plus": "Les hybrides non rechargeables perdent leur abattement de 100 kg sur le malus au poids à partir de 125 g/km de CO2. C’est la date de première immatriculation qui compte, et non celle de la commande. Le total des deux malus est plafonné à 90 000 euros.",
+      "source": {
+        "nom": "Clubic",
+        "url": "https://www.clubic.com/actualite-646318-malus-automobile-2027-103-g-km-hybrides-abattement-100-kg.html"
+      },
+      "en": {
+        "titre": "France’s car penalty tightens",
+        "texte": "Since 1 January, France’s CO2 penalty hits new cars from 103 g/km, against 108 in 2026. At 130 g/km, the bill rises from 983 to 1,504 euros. Fully electric cars are exempt.",
+        "plus": "Non-plug-in hybrids lose their 100 kg allowance on the weight penalty from 125 g/km of CO2. What counts is the date of first registration, not of the order. The two penalties combined are capped at 90,000 euros.",
+        "quiz": {
+          "question": "From how much CO2 per kilometre does France’s car penalty apply in 2027?",
+          "choix": [
+            "103 grams",
+            "108 grams",
+            "125 grams",
+            "150 grams"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "À partir de combien de CO2 par kilomètre le malus auto s’applique-t-il en France en 2027 ?",
+        "choix": [
+          "103 grammes",
+          "108 grammes",
+          "125 grammes",
+          "150 grammes"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "bien-etre",
+      "titre": "Un mois sans alcool, et après ?",
+      "texte": "Une étude française a suivi 2 123 participants au « Dry January » 2024 : la part de ceux qui jugent leur sommeil très bon est passée de 9 % à 24 %. Plusieurs mois après, 60 % buvaient moins qu’avant.",
+      "plus": "Selon cette étude de l’hôpital Le Vinatier, à Lyon, publiée en décembre 2025, trois participants sur cinq ont tenu tout le mois. Les bénéfices sont plus nets chez ceux qui buvaient beaucoup. Le défi est né au Royaume-Uni, avec une première campagne en janvier 2013.",
+      "source": {
+        "nom": "franceinfo",
+        "url": "https://www.franceinfo.fr/sante/drogue-addictions/dry-january-ne-pas-boire-d-alcool-pendant-un-mois-ameliore-le-sommeil-la-sante-physique-et-mentale-selon-une-etude-francaise_7726672.html"
+      },
+      "en": {
+        "titre": "A month off alcohol, then what?",
+        "texte": "A French study followed 2,123 people who joined Dry January 2024: the share rating their sleep very good rose from 9% to 24%. Months later, 60% were drinking less than before.",
+        "plus": "According to this study by Le Vinatier hospital in Lyon, published in December 2025, three in five participants lasted the whole month. Benefits were clearer among heavy drinkers. The challenge began in the UK, with a first campaign in January 2013.",
+        "quiz": {
+          "question": "In which country was the “Dry January” campaign born under that name?",
+          "choix": [
+            "The United Kingdom",
+            "France",
+            "Sweden",
+            "Canada"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Dans quel pays la campagne « Dry January » est-elle née sous ce nom ?",
+        "choix": [
+          "Au Royaume-Uni",
+          "En France",
+          "En Suède",
+          "Au Canada"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "question",
+      "titre": "Qu’oserais-tu sans la peur ?",
+      "texte": "Si tu étais certain que personne ne se moquerait en cas d’échec, que tenterais-tu cette année ? Et qu’est-ce qui te freine le plus : rater, ou qu’on te voie rater ?",
+      "en": {
+        "titre": "What would you dare, unafraid?",
+        "texte": "If you were sure nobody would laugh if you failed, what would you try this year? And what holds you back more: failing, or being seen to fail?"
+      }
+    }
+  ]
+}

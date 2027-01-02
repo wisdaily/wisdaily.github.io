@@ -12,6 +12,7 @@ const FICHIERS = [
   './notifs.mjs',
   './quiz.mjs',
   './edition.json',
+  './hier.json',
   './manifest.webmanifest',
   './logo.svg',
   './icone-180.png',

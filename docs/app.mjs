@@ -3,7 +3,7 @@ import { RUBRIQUES, lienSur, separerCitations, tirageDuJour } from './edition.mj
 import { LANGUES, STYLES_EN, TEXTES, langueAppareil, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { bonnes, preparerQuiz, repondre, reponsesCourtes, totalPoints } from './quiz.mjs';
 import { HEURES, PAR_DEFAUT, TYPES, activer, couper, possibles } from './notifs.mjs';
-import { STYLES, aRevoir, basculerLike, cle, codeCourt, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
+import { STYLES, aRevoir, basculerLike, cle, codeCourt, ecrireCode, estAime, fusionner, jourAvant, lienPartage, lireCode, lireEtat, lirePartage, marquerLu, parGroupes, parTheme, resumeGouts, themesParDefaut, veilleRatee } from './memoire.mjs';
 
 // Ancien nom de l'appli, gardé exprès : le changer effacerait les réglages déjà enregistrés.
 const CLE = 'g-know';
@@ -45,6 +45,8 @@ const avecGraine = (e) => (e.graine ? e : { ...e, graine: crypto.randomUUID() })
 let etat = avecGraine(lireEtat(lireStockage()));
 if (accueil) etat = { ...etat, langue: langueAppareil(navigator.language) };
 let edition = null;
+// L'édition de la veille, affichée dans le même fil sous la vue « hier ».
+let hier = null;
 // L'info désignée par un lien partagé, s'il y en a une.
 const partage = lirePartage(location.search);
 // Le code d'un groupe, quand on arrive par une invitation.
@@ -68,7 +70,11 @@ function enregistrer() {
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const aujourdHui = () => iso(new Date());
-const jour = (date, options) => new Date(`${date}T12:00:00`).toLocaleDateString(t('locale'), options);
+const jour = (date, options) => {
+  const texte = new Date(`${date}T12:00:00`).toLocaleDateString(t('locale'), options);
+  // En français, le premier du mois s'écrit « 1er ».
+  return etat.langue === 'en' ? texte : texte.replace(/(^|\s)1(?=\s)/, '$11er');
+};
 
 // Les envois à la base se suivent, pour ne pas inscrire deux fois. Sans réseau, on réessaiera.
 let file = Promise.resolve();
@@ -180,7 +186,8 @@ function afficherInscription() {
   formulaire.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!prenom.value.trim() || !nom.value.trim()) return;
-    etat = { ...etat, profil: nouveauProfil(prenom.value, nom.value) };
+    // Qui arrive aujourd'hui n'a pas raté hier.
+    etat = { ...marquerLu(etat, jourAvant(aujourdHui())), profil: nouveauProfil(prenom.value, nom.value) };
     if (notifsAProposer()) demanderNotifs();
     enregistrer();
     montrer(groupeRecu ? 'quiz' : 'jour');
@@ -397,20 +404,69 @@ function carte(section, date, etiquette) {
 
 const commeSection = (like) => ({ id: like.rubrique, titre: like.titre, texte: like.texte, plus: like.plus, source: like.source, en: like.en, quiz: like.quiz });
 
+// La veille n'est proposée qu'avec l'édition du jour : avant 7 h, « hier » ne voudrait rien dire.
+const veille = () => (edition?.date === aujourdHui() && hier?.date === jourAvant(edition.date) ? hier : null);
+
+const ouvrirHier = () => {
+  etat = marquerLu(etat, hier.date);
+  enregistrer();
+  montrer('hier');
+};
+
+// Les infos d'une édition pour ce lecteur, rangées par famille ; les bonus puis la question suivent.
+function filDe(publication) {
+  const { principaux, bonus, question } = tirageDuJour(publication, themes(), etat.graine);
+  const ordre = parGroupes().flatMap((g) => g.rubriques.map((r) => r.id));
+  principaux.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
+  return { bonus, infos: [...principaux, ...bonus, ...question] };
+}
+
+function noteHier() {
+  const note = el('div', 'rattrapage');
+  const ouvrir = bouton('ouvrir', '', ouvrirHier);
+  const texte = el('span');
+  const [premiere] = filDe(hier).infos;
+  texte.append(el('strong', '', t('hierRate')), ...(premiere ? [el('span', 'apercu', traduire(premiere, etat.langue).titre)] : []));
+  const fleche = el('span', 'fleche', '›');
+  fleche.setAttribute('aria-hidden', 'true');
+  ouvrir.append(texte, fleche);
+  const fermer = bouton('fermer', '×', () => {
+    etat = marquerLu(etat, hier.date);
+    enregistrer();
+    note.remove();
+  });
+  fermer.setAttribute('aria-label', t('fermer'));
+  note.append(ouvrir, fermer);
+  return note;
+}
+
+function afficherHier() {
+  const retour = bouton('retour-jour', '', () => montrer('jour'));
+  retour.append(el('span', '', `‹ ${t('hierRetour')}`), el('span', '', t('hierTitre')));
+  $('#page').replaceChildren(retour);
+  $('#sommaire').replaceChildren();
+  afficherFil(hier);
+}
+
 function afficherJour() {
   const page = $('#page');
-  const sommaire = $('#sommaire');
   page.replaceChildren();
-  sommaire.replaceChildren();
+  $('#sommaire').replaceChildren();
   if (!edition) return;
 
-  // L'info reçue par un lien passe en tête, même si ses thèmes ne sont pas cochés.
-  const recue = partage?.date === edition.date ? edition.sections.find((s) => s.id === partage.id) : undefined;
+  // L'info reçue par un lien passe en tête, même si ses thèmes ne sont pas cochés ; celles d'hier s'ouvrent encore.
+  const origine = [edition, hier].find((e) => e && e.date === partage?.date);
+  const recue = origine?.sections.find((s) => s.id === partage.id);
   if (recue) {
     const rubrique = rubriqueDe(recue.id);
-    page.append(carte(recue, edition.date, `${t('partageeAvecToi')} · ${rubrique.emoji} ${theme(rubrique)}`));
+    page.append(carte(recue, origine.date, `${t('partageeAvecToi')} · ${rubrique.emoji} ${theme(rubrique)}`));
   } else if (partage) {
     page.append(el('p', 'vide', t('partagePerime')));
+  }
+  if (!accueil && veille() && veilleRatee(etat, hier.date)) page.append(noteHier());
+  if (!etat.lus?.includes(edition.date)) {
+    etat = marquerLu(etat, edition.date);
+    enregistrer();
   }
 
   if (accueil) {
@@ -419,27 +475,7 @@ function afficherJour() {
     enregistrer();
   }
 
-  // Rangé par famille, puis les bonus ; la question ferme la page.
-  const { principaux, bonus, question } = tirageDuJour(edition, themes(), etat.graine);
-  const ordre = parGroupes().flatMap((g) => g.rubriques.map((r) => r.id));
-  principaux.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
-  const visibles = [...principaux, ...bonus, ...question].filter((s) => s !== recue);
-  for (const s of visibles) {
-    const rubrique = rubriqueDe(s.id);
-    const enBonus = bonus.includes(s);
-    // Un seul raccourci par famille, même si une édition en contient plusieurs sujets.
-    const raccourci = rubrique.id === 'question' ? t('question') : enBonus ? t('bonus') : groupe(rubrique.groupe);
-    if (![...sommaire.children].some((a) => a.textContent === raccourci)) {
-      const lien = el('a', '', raccourci);
-      lien.href = `#${rubrique.id}`;
-      sommaire.append(lien);
-    }
-    const famille = enBonus ? t('bonus') : groupe(rubrique.groupe);
-    const article = carte(s, edition.date, `${famille} · ${rubrique.emoji} ${theme(rubrique)}`);
-    article.id = rubrique.id;
-    page.append(article);
-  }
-  if (!visibles.length && !recue) page.append(el('p', 'vide', t('rien')));
+  afficherFil(edition, recue);
 
   // Ce qui est déjà dans l'édition affichée n'a pas besoin d'être rappelé.
   const duJour = new Set(edition.sections.map((s) => cle(edition.date, s)));
@@ -451,6 +487,29 @@ function afficherJour() {
       page.append(carte(commeSection(like), like.date, `${rubrique.emoji} ${t('aimeLe')} ${jour(like.ajoute, { day: 'numeric', month: 'long' })}`));
     }
   }
+}
+
+function afficherFil(publication, recue) {
+  const page = $('#page');
+  const sommaire = $('#sommaire');
+  const { bonus, infos } = filDe(publication);
+  const visibles = infos.filter((s) => s !== recue);
+  for (const s of visibles) {
+    const rubrique = rubriqueDe(s.id);
+    const enBonus = bonus.includes(s);
+    // Un seul raccourci par famille, même si une édition en contient plusieurs sujets.
+    const raccourci = rubrique.id === 'question' ? t('question') : enBonus ? t('bonus') : groupe(rubrique.groupe);
+    if (![...sommaire.children].some((a) => a.textContent === raccourci)) {
+      const lien = el('a', '', raccourci);
+      lien.href = `#${rubrique.id}`;
+      sommaire.append(lien);
+    }
+    const famille = enBonus ? t('bonus') : groupe(rubrique.groupe);
+    const article = carte(s, publication.date, `${famille} · ${rubrique.emoji} ${theme(rubrique)}`);
+    article.id = rubrique.id;
+    page.append(article);
+  }
+  if (!visibles.length && !recue) page.append(el('p', 'vide', t('rien')));
 }
 
 // La question à laquelle on vient de répondre reste affichée jusqu'à « Question suivante ».
@@ -757,11 +816,16 @@ function appliquerStyle() {
 function appliquerLangue() {
   document.documentElement.lang = etat.langue;
   for (const b of document.querySelectorAll('#onglets button')) b.querySelector('span').textContent = t(b.dataset.vue);
-  $('#fin').textContent = t('fin');
+  afficherDate();
+}
+
+// La date de l'édition à l'écran et le bas du fil, avec le lien vers la veille ou le retour.
+function afficherDate() {
+  const date = vue === 'hier' ? hier?.date : edition?.date;
   // Sur deux lignes, la date tient à droite du logo, même sur un petit écran.
-  if (edition) {
-    $('#date').replaceChildren(el('strong', '', jour(edition.date, { weekday: 'long' })), el('span', '', jour(edition.date, { day: 'numeric', month: 'long' })));
-  }
+  if (date) $('#date').replaceChildren(el('strong', '', jour(date, { weekday: 'long' })), el('span', '', jour(date, { day: 'numeric', month: 'long' })));
+  if (vue === 'hier') $('#fin').replaceChildren(bouton('discret', t('hierRetour'), () => montrer('jour')));
+  else $('#fin').replaceChildren(t('fin'), ...(veille() ? [el('br'), bouton('discret', t('hierRevoir'), ouvrirHier)] : []));
 }
 
 // Un bloc de boutons radio pour un réglage à choix unique.
@@ -1191,24 +1255,30 @@ window.addEventListener('popstate', () => {
   if (nom !== vue) montrer(nom);
 });
 
+// La veille se lit dans l'onglet du jour.
+const ongletDe = (nom) => (nom === 'hier' ? 'jour' : nom);
+
 function montrer(nom) {
   montrerOngletAdmin();
-  if (nom === 'admin' && boutonAdmin.hidden) nom = 'jour';
+  if ((nom === 'admin' && boutonAdmin.hidden) || (nom === 'hier' && !veille())) nom = 'jour';
   vue = nom;
   suivreHistorique(etat.profil ? nom : 'jour');
   if (!etat.profil) return afficherInscription();
   $('#onglets').hidden = false;
   $('#page .inscription')?.remove(); // le formulaire rempli ne doit pas resservir
   if (nom !== 'quiz') revelee = null;
-  for (const b of document.querySelectorAll('#onglets button')) b.setAttribute('aria-current', String(b.dataset.vue === nom));
-  $('#sommaire').hidden = nom !== 'jour';
-  $('#page').hidden = nom !== 'jour';
-  $('#fin').hidden = nom !== 'jour' || !edition;
+  for (const b of document.querySelectorAll('#onglets button')) b.setAttribute('aria-current', String(b.dataset.vue === ongletDe(nom)));
+  const fil = ongletDe(nom) === 'jour';
+  $('#sommaire').hidden = !fil;
+  $('#page').hidden = !fil;
+  $('#fin').hidden = !fil || !edition;
   $('#quiz').hidden = nom !== 'quiz';
   $('#favoris').hidden = nom !== 'favoris';
   $('#reglages').hidden = nom !== 'reglages';
   $('#admin').hidden = nom !== 'admin';
+  afficherDate();
   if (nom === 'jour') afficherJour();
+  if (nom === 'hier') afficherHier();
   if (nom === 'quiz') {
     afficherQuiz();
     actualiserGroupes();
@@ -1259,7 +1329,7 @@ document.addEventListener('touchend', (e) => {
   depart = null;
   // Un geste court, lent ou penché est un défilement, pas un balayage.
   if (!vif || Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy) || String(getSelection())) return;
-  const suivant = onglets()[onglets().indexOf(vue) + (dx < 0 ? 1 : -1)];
+  const suivant = onglets()[onglets().indexOf(ongletDe(vue)) + (dx < 0 ? 1 : -1)];
   if (!suivant) return;
   montrer(suivant);
   glisser(dx < 0 ? 'de-droite' : 'de-gauche');
@@ -1288,16 +1358,31 @@ window.addEventListener('storage', (e) => {
 
 let horsLigne = false;
 
+// Sans elle, la page marche quand même : il n'y a juste pas de rattrapage.
+const chargerHier = async () => {
+  try {
+    const reponse = await fetch('./hier.json', { cache: 'no-cache' });
+    return reponse.ok ? await reponse.json() : null;
+  } catch {
+    return null;
+  }
+};
+
 async function chargerEdition() {
   try {
+    const enRoute = chargerHier();
     const reponse = await fetch('./edition.json', { cache: 'no-cache' });
     if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
     const recue = await reponse.json();
     horsLigne = reponse.headers.has('x-hors-ligne');
     $('#avis').textContent = horsLigne ? t('horsLigne') : '';
     // Rien de neuf : on ne redessine pas, pour garder la position de lecture.
-    if (JSON.stringify(recue) === JSON.stringify(edition)) return;
+    const veilleRecue = (await enRoute) ?? hier;
+    if (JSON.stringify([recue, veilleRecue]) === JSON.stringify([edition, hier])) return;
+    // Une nouvelle édition ramène au fil du jour.
+    if (vue === 'hier' && edition && recue.date !== edition.date) vue = 'jour';
     edition = recue;
+    hier = veilleRecue;
     revelee = null;
     appliquerLangue();
     montrer(vue);
