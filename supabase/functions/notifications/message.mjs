@@ -8,7 +8,7 @@ const TEXTES = {
     hier: '👥 Hier :',
     toi: 'toi',
     bienvenue: 'C’est activé ✓ À demain matin !',
-    alerte: '⚠️ L’édition de ce matin n’est pas encore sortie. Ouvre Claude pour relancer la tâche du matin.',
+    alerte: '⚠️ L’édition de ce matin n’est pas encore sortie : l’édition de secours prend le relais à 7 h 50. Ouvre Claude pour relancer la tâche du matin.',
   },
   en: {
     titre: 'Your morning Wisdaily',
@@ -18,13 +18,20 @@ const TEXTES = {
     hier: '👥 Yesterday:',
     toi: 'you',
     bienvenue: 'All set ✓ See you tomorrow morning!',
-    alerte: '⚠️ This morning’s edition is not out yet. Open Claude to run the morning task again.',
+    alerte: '⚠️ This morning’s edition is not out yet: the backup edition takes over at 7:50. Open Claude to run the morning task again.',
   },
 };
 const GROUPES_MAX = 2;
 const NOMS_MAX = 5;
 
 export const bienvenue = (langue) => ({ titre: 'Wisdaily', corps: TEXTES[langue].bienvenue });
+
+// À 7 h 50, l'appli remplace l'édition manquante par celle de secours : mêmes règles que secoursAttendu (docs/edition.mjs).
+// « heure » : date et heure de Paris, « AAAA-MM-JJ HH:MM ».
+export const secoursEnLigne = (derniere, heure) => {
+  const lendemain = new Date(Date.parse(`${derniere}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  return heure.slice(0, 10) === lendemain && heure.slice(11) >= '07:50';
+};
 
 // Pour le créateur seulement. Son étiquette à part évite que la notification du matin la remplace.
 export const alerte = (langue) => ({ titre: 'Wisdaily', corps: TEXTES[langue].alerte, tag: 'alerte' });

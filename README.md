@@ -2,7 +2,7 @@
 
 Une page de culture générale à ouvrir chaque jour : des infos courtes avec leurs sources, un quiz et un classement entre amis.
 
-- `docs/` : la page publiée. L'édition du jour est dans `docs/edition.json`, celle de la veille dans `docs/hier.json`.
+- `docs/` : la page publiée. L'édition du jour est dans `docs/edition.json`, celle de la veille dans `docs/hier.json`. `docs/secours.json` prend sa place à 7 h 50 si l'édition du matin n'est pas sortie.
 - `PROMPT-edition.md` : la consigne pour rédiger l'édition.
 
 ## En local

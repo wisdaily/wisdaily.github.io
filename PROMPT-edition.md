@@ -33,4 +33,14 @@ Remplace `docs/edition.json` par l'édition d'aujourd'hui, en gardant le même f
 
 Termine avec `node scripts/verifier.mjs --du-jour`. S'il signale une erreur, corrige-la avant de publier.
 
-Publie ensemble `docs/edition.json` et `docs/hier.json` : ce second fichier garde l'édition de la veille, les deux scripts l'écrivent tout seuls, ne le modifie pas à la main.
+Publie ensemble `docs/edition.json`, `docs/hier.json` (l'édition de la veille) et `docs/secours.json` s'il a changé : les scripts écrivent ces deux derniers tout seuls, ne les modifie pas à la main à cette étape.
+
+## Édition de secours
+
+Elle s'affiche toute seule à la place de l'édition du jour quand celle-ci n'est pas sortie à 7 h 50.
+
+- Seulement après avoir publié l'édition du jour, lance `node scripts/secours.mjs`. S'il répond que l'édition de secours est prête, c'est fini.
+- Sinon, rédige `docs/secours.json` au même format que `docs/edition.json`, avec la date et exactement les rubriques qu'il donne, et sans le champ `servi`. Toutes les règles ci-dessus s'appliquent, sauf celles sur la fraîcheur.
+- Elle peut s'afficher n'importe quel jour, dans des mois : uniquement des faits bien établis qui ne périment pas. Aucune actualité, aucun « aujourd'hui », « récemment », « cette année » ou « actuel », aucun record ou classement qui peut changer sans sa date, aucun lien avec une saison, une fête ou la date du jour (même pour `histoire`). Sport, société, fait divers, économie et entreprises : une histoire ou un fait célèbre du passé, ou le fonctionnement de quelque chose.
+- Ne reprends aucun sujet des éditions précédentes ni de l'ancienne édition de secours.
+- Vérifie avec `node scripts/verifier.mjs --secours`, puis publie ce fichier seul, dans un commit à part. Si tu n'y arrives pas, laisse l'ancien en place : l'édition du jour, déjà publiée, ne doit pas en souffrir.

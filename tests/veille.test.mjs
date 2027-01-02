@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { verifierEdition } from '../docs/edition.mjs';
-import { ecrireCode, fusionner, jourAvant, lireCode, lireEtat, marquerLu, veilleRatee } from '../docs/memoire.mjs';
+import { jourAvant, verifierEdition } from '../docs/edition.mjs';
+import { ecrireCode, fusionner, lireCode, lireEtat, marquerLu, veilleRatee } from '../docs/memoire.mjs';
 import { derniereAvant } from '../scripts/veille.mjs';
 
 const texte = (date) => JSON.stringify({ date });

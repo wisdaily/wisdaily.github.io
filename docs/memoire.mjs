@@ -68,8 +68,6 @@ export function lireEtat(brut) {
   return { likes, themes: themes.length ? themes : null, style, langue, graine, ...(lus.length && { lus }), ...(quiz && { quiz }), ...(Object.keys(scores).length && { scores }), ...(profil && { profil }), ...(notifs && { notifs }), ...(notifsProposees && { notifsProposees }) };
 }
 
-export const jourAvant = (date) => new Date(Date.parse(`${date}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
-
 export const marquerLu = (etat, date) => (etat.lus?.includes(date) ? etat : { ...etat, lus: [...(etat.lus ?? []), date].sort().slice(-5) });
 
 // Une partie de quiz jouée ce jour-là, même sur un autre appareil, vaut lecture.

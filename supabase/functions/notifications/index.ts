@@ -1,7 +1,7 @@
 // Envoie les notifications du matin. Appelée seulement par la base (supabase/notifications.sql), avec sa clé.
 import postgres from 'npm:postgres@3.4.7';
 import webpush from 'npm:web-push@3.6.7';
-import { alerte, bienvenue, composer } from './message.mjs';
+import { alerte, bienvenue, composer, secoursEnLigne } from './message.mjs';
 
 const SITE = 'https://wisdaily.pages.dev';
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { prepare: false, max: 2 });
@@ -19,10 +19,16 @@ async function clesEnvoi() {
 
 const jourParis = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
 
-async function editionPrete(jour = jourParis()) {
+const heureParis = () => new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).slice(0, 16);
+
+const lire = async (fichier: string) => (await fetch(`${SITE}/${fichier}?t=${Date.now()}`, { signal: AbortSignal.timeout(8000) })).json();
+
+// « avecSecours » : l'édition de secours compte aussi, puisque l'appli la montre à la place.
+async function editionPrete(jour = jourParis(), avecSecours = false) {
   try {
-    const { date } = await (await fetch(`${SITE}/edition.json?t=${Date.now()}`, { signal: AbortSignal.timeout(8000) })).json();
-    return date === jour;
+    const { date } = await lire('edition.json');
+    if (date === jour) return true;
+    return avecSecours && secoursEnLigne(date, heureParis()) && (await lire('secours.json')).sections.length > 0;
   } catch {
     return false;
   }
@@ -61,7 +67,7 @@ Deno.serve(async (req) => {
       envois = abonnes.map((a: any) => [a, alerte(a.langue)]);
     }
   } else if (!corps.cle) {
-    const prete = await editionPrete();
+    const prete = await editionPrete(jourParis(), true);
     const abonnes = await sql`select * from interne.prendre_envois(${prete})`;
     envois = abonnes.map((a: any) => [a, composer({ ...a, prete })]);
   }

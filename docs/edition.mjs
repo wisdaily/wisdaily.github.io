@@ -83,6 +83,33 @@ export function themesDuJour(suivis, date) {
   return [...paires, 'question'];
 }
 
+// L'édition de secours ne parle que de choses qui ne périment pas : voici où en trouver, famille par famille.
+const DURABLES = [
+  ['sport', 'faits-divers', 'societe'],
+  ['sciences', 'astronomie', 'inventions', 'nature'],
+  ['economie', 'entreprises'],
+  ['histoire', 'geographie', 'archeologie', 'mythologie'],
+  ['mot', 'livre', 'art', 'cinema', 'musique'],
+  ['citation', 'philosophie', 'psychologie'],
+  ['nourriture', 'voyage', 'automobile', 'mode'],
+];
+export function themesDeSecours(date) {
+  const jour = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
+  return [...DURABLES.flatMap((ids) => [ids[jour % ids.length], ids[(jour + 1) % ids.length]]), 'question'];
+}
+
+const decaler = (date, jours) => new Date(Date.parse(`${date}T00:00:00Z`) + jours * 86_400_000).toISOString().slice(0, 10);
+export const jourAvant = (date) => decaler(date, -1);
+export const jourApres = (date) => decaler(date, 1);
+
+// À partir de cette heure à Paris, si l'édition du matin manque, celle de secours prend sa place.
+export const HEURE_SECOURS = '07:50';
+export const heureParis = (maintenant = new Date()) => maintenant.toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).slice(0, 16);
+export const secoursAttendu = (derniere, maintenant) => heureParis(maintenant) >= `${jourApres(derniere)} ${HEURE_SECOURS}`;
+
+// Datée du lendemain de la dernière édition : si la panne dure, elle ne se fait pas passer pour du neuf chaque jour.
+export const enSecours = ({ sections }, derniere) => ({ date: jourApres(derniere), secours: true, sections });
+
 // Dans une citation ou un passage de livre, sépare les mots cités du reste, sans leurs guillemets.
 // Ailleurs, les guillemets entourent un titre ou un mot : le texte reste tel quel.
 export function separerCitations(id, texte) {

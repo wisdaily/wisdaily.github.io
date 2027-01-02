@@ -1,9 +1,9 @@
 import { NOM_MAX, appeler, nouveauProfil, renommer, synchroniser } from './base.mjs';
-import { RUBRIQUES, lienSur, separerCitations, tirageDuJour } from './edition.mjs';
+import { RUBRIQUES, enSecours, jourAvant, lienSur, secoursAttendu, separerCitations, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, langueAppareil, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { bonnes, preparerQuiz, repondre, reponsesCourtes, totalPoints } from './quiz.mjs';
 import { HEURES, PAR_DEFAUT, TYPES, activer, couper, possibles } from './notifs.mjs';
-import { STYLES, aRevoir, basculerLike, cle, codeCourt, ecrireCode, estAime, fusionner, jourAvant, lienPartage, lireCode, lireEtat, lirePartage, marquerLu, parGroupes, parTheme, resumeGouts, themesParDefaut, veilleRatee } from './memoire.mjs';
+import { STYLES, aRevoir, basculerLike, cle, codeCourt, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, marquerLu, parGroupes, parTheme, resumeGouts, themesParDefaut, veilleRatee } from './memoire.mjs';
 
 // Ancien nom de l'appli, gardé exprès : le changer effacerait les réglages déjà enregistrés.
 const CLE = 'g-know';
@@ -415,7 +415,10 @@ const ouvrirHier = () => {
 
 // Les infos d'une édition pour ce lecteur, rangées par famille ; les bonus puis la question suivent.
 function filDe(publication) {
-  const { principaux, bonus, question } = tirageDuJour(publication, themes(), etat.graine);
+  const pour = (choisis) => tirageDuJour(publication, choisis, etat.graine);
+  let { principaux, bonus, question } = pour(themes());
+  // L'édition de secours n'a pas tous les thèmes : plutôt qu'un fil vide, on montre ce qu'elle a.
+  if (publication.secours && !principaux.length) ({ principaux, bonus, question } = pour(RUBRIQUES.map((r) => r.id)));
   const ordre = parGroupes().flatMap((g) => g.rubriques.map((r) => r.id));
   principaux.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
   return { bonus, infos: [...principaux, ...bonus, ...question] };
@@ -1358,10 +1361,10 @@ window.addEventListener('storage', (e) => {
 
 let horsLigne = false;
 
-// Sans elle, la page marche quand même : il n'y a juste pas de rattrapage.
-const chargerHier = async () => {
+// Un fichier d'appoint (la veille, le secours) : sans lui, la page marche quand même.
+const chargerAppoint = async (fichier) => {
   try {
-    const reponse = await fetch('./hier.json', { cache: 'no-cache' });
+    const reponse = await fetch(fichier, { cache: 'no-cache' });
     return reponse.ok ? await reponse.json() : null;
   } catch {
     return null;
@@ -1370,14 +1373,20 @@ const chargerHier = async () => {
 
 async function chargerEdition() {
   try {
-    const enRoute = chargerHier();
+    const enRoute = chargerAppoint('./hier.json');
     const reponse = await fetch('./edition.json', { cache: 'no-cache' });
     if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
-    const recue = await reponse.json();
+    let recue = await reponse.json();
+    let veilleRecue = (await enRoute) ?? hier;
     horsLigne = reponse.headers.has('x-hors-ligne');
-    $('#avis').textContent = horsLigne ? t('horsLigne') : '';
+    // L'édition du matin n'est pas sortie. Hors ligne, on ne peut pas le savoir : on garde la dernière lue.
+    const secours = !horsLigne && secoursAttendu(recue.date) ? await chargerAppoint('./secours.json') : null;
+    if (secours?.sections?.length) {
+      veilleRecue = recue;
+      recue = enSecours(secours, recue.date);
+    }
+    $('#avis').textContent = horsLigne ? t('horsLigne') : recue.secours ? t('secours') : '';
     // Rien de neuf : on ne redessine pas, pour garder la position de lecture.
-    const veilleRecue = (await enRoute) ?? hier;
     if (JSON.stringify([recue, veilleRecue]) === JSON.stringify([edition, hier])) return;
     // Une nouvelle édition ramène au fil du jour.
     if (vue === 'hier' && edition && recue.date !== edition.date) vue = 'jour';
@@ -1400,7 +1409,7 @@ verifierCreateur();
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   synchro();
-  if (horsLigne || edition?.date !== aujourdHui()) chargerEdition();
+  if (horsLigne || edition?.secours || edition?.date !== aujourdHui()) chargerEdition();
 });
 window.addEventListener('online', () => {
   synchro();
