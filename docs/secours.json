@@ -1,0 +1,490 @@
+{
+  "date": "2027-01-02",
+  "sections": [
+    {
+      "id": "sport",
+      "titre": "Le premier héros du marathon",
+      "texte": "Le 10 avril 1896, aux premiers Jeux olympiques modernes, le Grec Spyrídon Loúis gagne le marathon en 2 h 58 min 50 s.",
+      "plus": "Enfant, il courait souvent à côté de la charrette de son père, qui livrait de l’eau minérale à Athènes. Sa victoire lui valut de nombreux cadeaux, dont un abonnement à vie sur la ligne de train Athènes-Laurion. La coupe qu’il avait gagnée s’est vendue 544 000 euros aux enchères en 2012.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Spyr%C3%ADdon_Lo%C3%BAis"
+      },
+      "en": {
+        "titre": "The first marathon hero",
+        "texte": "On 10 April 1896, at the first modern Olympic Games, the Greek runner Spyridon Louis won the marathon: about 38 kilometres in 2 hours 58 minutes 50 seconds.",
+        "plus": "As a child, he often ran alongside the cart of his father, who delivered mineral water to Athens. His victory brought him many gifts, including a lifetime ticket on the Athens–Laurion railway. The cup he won was sold at auction for 544,000 euros in 2012.",
+        "quiz": {
+          "question": "In which year did Spyridon Louis win the Olympic marathon?",
+          "choix": [
+            "1896",
+            "1900",
+            "1888",
+            "1912"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "En quelle année Spyrídon Loúis a-t-il remporté le marathon olympique ?",
+        "choix": [
+          "1896",
+          "1900",
+          "1888",
+          "1912"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "faits-divers",
+      "titre": "La Joconde s’est envolée",
+      "texte": "Le 21 août 1911, un lundi de fermeture, un vitrier italien, Vincenzo Peruggia, décroche la Joconde au Louvre et repart avec. Le vol n’est remarqué que le lendemain.",
+      "plus": "Il garde le tableau environ deux ans dans sa chambre à Paris. Fin 1913, il le propose à un marchand de Florence, qui prévient le directeur du musée des Offices : Peruggia est arrêté. Il avait autrefois travaillé pour le Louvre, où il avait mis la toile sous verre. Sa peine : un an de prison, réduit à sept mois.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Vol_de_La_Joconde"
+      },
+      "en": {
+        "titre": "The day the Mona Lisa vanished",
+        "texte": "On 21 August 1911, a Monday when the Louvre was closed, an Italian glazier, Vincenzo Peruggia, took down the Mona Lisa and walked off with it. The theft was only noticed the next day.",
+        "plus": "He kept the painting for about two years in his room in Paris. In late 1913 he offered it to a Florence dealer, who alerted the director of the Uffizi, and Peruggia was arrested. He had once worked for the Louvre, putting the painting under glass. His sentence: one year in prison, reduced to seven months.",
+        "quiz": {
+          "question": "Who stole the Mona Lisa from the Louvre in 1911?",
+          "choix": [
+            "Vincenzo Peruggia",
+            "Alfredo Geri",
+            "Giovanni Poggi",
+            "Corrado Ricci"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Qui a volé la Joconde au Louvre en 1911 ?",
+        "choix": [
+          "Vincenzo Peruggia",
+          "Alfredo Geri",
+          "Giovanni Poggi",
+          "Corrado Ricci"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "sciences",
+      "titre": "La moisissure qui soigne",
+      "texte": "En septembre 1928, Alexander Fleming remarque qu’une moisissure a contaminé une de ses cultures : autour d’elle, les bactéries n’ont pas poussé. Il nomme la substance pénicilline.",
+      "plus": "Son article de 1929 attire peu l’attention : la substance est difficile à extraire. À Oxford, l’équipe de Howard Florey, avec Ernst Chain, réussit à la purifier à partir de 1938, ouvrant la voie à la production en masse. En 1945, Fleming, Florey et Chain partagent le prix Nobel de médecine.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Alexander_Fleming"
+      },
+      "en": {
+        "titre": "The mould that heals",
+        "texte": "In September 1928, Alexander Fleming noticed that a mould had contaminated one of his cultures: around it, the bacteria had not grown. He named the substance penicillin.",
+        "plus": "His 1929 paper drew little attention, as the substance was hard to extract. In Oxford, Howard Florey’s team, with Ernst Chain, managed to purify it from 1938 on, opening the way to mass production. In 1945, Fleming, Florey and Chain shared the Nobel Prize in Medicine.",
+        "quiz": {
+          "question": "Which substance did Alexander Fleming discover thanks to a mould?",
+          "choix": [
+            "Penicillin",
+            "Insulin",
+            "Aspirin",
+            "Morphine"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quelle substance Alexander Fleming a-t-il découverte grâce à une moisissure ?",
+        "choix": [
+          "La pénicilline",
+          "L’insuline",
+          "L’aspirine",
+          "La morphine"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "astronomie",
+      "titre": "Neptune, trouvée par le calcul",
+      "texte": "En 1846, le Français Urbain Le Verrier calcule où doit se cacher une planète inconnue. À Berlin, Johann Galle pointe sa lunette et la trouve en moins d’une heure : Neptune.",
+      "plus": "L’indice venait d’Uranus, dont la trajectoire présentait des irrégularités, comme si un autre astre la dérangeait. Neptune se trouvait à moins d’un degré de l’endroit prédit. L’Anglais John Couch Adams avait lui aussi fait des calculs, jugés trop imprécis.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/D%C3%A9couverte_de_Neptune"
+      },
+      "en": {
+        "titre": "Neptune, found by calculation",
+        "texte": "In 1846, the Frenchman Urbain Le Verrier calculated where an unknown planet must be hiding. In Berlin, Johann Galle aimed his telescope there and found it in less than an hour: Neptune.",
+        "plus": "The clue came from Uranus, whose path showed irregularities, as if another body were disturbing it. Neptune lay less than one degree from the predicted spot. The Englishman John Couch Adams had also made calculations, which were judged too imprecise.",
+        "quiz": {
+          "question": "Which French scientist predicted the position of Neptune by calculation?",
+          "choix": [
+            "Urbain Le Verrier",
+            "Johann Galle",
+            "John Couch Adams",
+            "Alexis Bouvard"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quel savant français a prédit par le calcul la position de Neptune ?",
+        "choix": [
+          "Urbain Le Verrier",
+          "Johann Galle",
+          "John Couch Adams",
+          "Alexis Bouvard"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "economie",
+      "titre": "La folie des tulipes",
+      "texte": "Aux Pays-Bas, le prix des bulbes de tulipe s’envole puis s’effondre en février 1637. Au sommet, une variété atteint 6 700 florins, environ quinze fois le salaire annuel d’un artisan.",
+      "plus": "On la présente souvent comme la première grande bulle spéculative. Depuis les années 1980, des chercheurs nuancent : pour l’historienne Anne Goldgar, peu de gens étaient concernés et les pertes ont été limitées. Les ventes portaient sur des bulbes à livrer plus tard.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tulipomanie"
+      },
+      "en": {
+        "titre": "Tulip mania",
+        "texte": "In the Netherlands, the price of tulip bulbs soared and then collapsed in February 1637. At the peak, one variety reached 6,700 florins, about fifteen times a craftsman’s yearly wage.",
+        "plus": "It is often described as the first great speculative bubble. Since the 1980s, researchers have qualified this: according to historian Anne Goldgar, few people were involved and losses were limited. The sales were for bulbs to be delivered later.",
+        "quiz": {
+          "question": "The bulbs of which flower saw their price collapse in the Netherlands in 1637?",
+          "choix": [
+            "The tulip",
+            "The hyacinth",
+            "The rose",
+            "The daffodil"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Les bulbes de quelle fleur ont vu leur prix s’effondrer aux Pays-Bas en 1637 ?",
+        "choix": [
+          "La tulipe",
+          "La jacinthe",
+          "La rose",
+          "La jonquille"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "entreprises",
+      "titre": "Le Post-it, une colle ratée",
+      "texte": "En 1968, Spencer Silver, chimiste chez 3M, obtient par hasard une colle qui tient peu et se décolle facilement. Son collègue Art Fry y pense en 1974 pour ses marque-pages.",
+      "plus": "Art Fry dirigeait une chorale et ses marque-pages glissaient de son livre de cantiques. Un premier test de vente en 1977 déçoit. En 1978, des échantillons sont distribués à Boise, dans l’Idaho : 90 % des utilisateurs disent vouloir en acheter. La vente s’étend à tous les États-Unis en 1980.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Post-it"
+      },
+      "en": {
+        "titre": "The Post-it, a glue with a weak grip",
+        "texte": "In 1968, Spencer Silver, a chemist at 3M, accidentally made a glue that held only lightly and peeled off easily. In 1974, his colleague Art Fry thought of it for his bookmarks.",
+        "plus": "Art Fry led a choir, and his bookmarks kept slipping out of his hymn book. A first sales test in 1977 was disappointing. In 1978, samples were handed out in Boise, Idaho: 90% of users said they would buy them. Sales reached the whole United States in 1980.",
+        "quiz": {
+          "question": "At which company was the Post-it invented?",
+          "choix": [
+            "3M",
+            "Bic",
+            "Kodak",
+            "Xerox"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Dans quelle entreprise le Post-it a-t-il été inventé ?",
+        "choix": [
+          "3M",
+          "Bic",
+          "Kodak",
+          "Xerox"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "histoire",
+      "titre": "Les premiers en ballon",
+      "texte": "En 1783, les frères Montgolfier font voler un ballon à air chaud. Avant les humains, ce sont des animaux qui montent à bord, à Versailles, en septembre de la même année.",
+      "plus": "Le premier vol sans passager a lieu à Annonay en juin. En novembre 1783, Pilâtre de Rozier et le marquis d’Arlandes réalisent le premier vol libre avec des humains. En 1784, à Lyon, Élisabeth Tible devient la première femme à s’envoler.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Montgolfi%C3%A8re"
+      },
+      "en": {
+        "titre": "First up in a balloon",
+        "texte": "In 1783, the Montgolfier brothers flew a hot-air balloon. Before any humans, animals went up in one, at Versailles, in September of that year.",
+        "plus": "The first flight without passengers took place at Annonay in June. In November 1783, Pilâtre de Rozier and the Marquis d’Arlandes made the first free flight carrying humans. In 1784, in Lyon, Élisabeth Tible became the first woman to fly.",
+        "quiz": {
+          "question": "In which town did the Montgolfiers’ first flight without passengers take place in 1783?",
+          "choix": [
+            "Annonay",
+            "Versailles",
+            "Lyon",
+            "Avignon"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Dans quelle ville a eu lieu le premier vol sans passager des Montgolfier, en 1783 ?",
+        "choix": [
+          "Annonay",
+          "Versailles",
+          "Lyon",
+          "Avignon"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "geographie",
+      "titre": "Le Lesotho, pays perché",
+      "texte": "Le Lesotho est un pays entièrement entouré par l’Afrique du Sud. Et il est haut perché : même son point le plus bas se trouve à environ 1 400 mètres d’altitude.",
+      "plus": "Son sommet, le Thabana Ntlenyana, culmine à 3 482 mètres, un record pour l’Afrique australe. Le pays couvre environ 30 000 km², à peu près la taille de la Belgique. Sa capitale est Maseru, et ses langues officielles sont le sotho du Sud et l’anglais.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Lesotho"
+      },
+      "en": {
+        "titre": "Lesotho, the high country",
+        "texte": "Lesotho is a country entirely surrounded by South Africa. And it sits high up: even its lowest point is about 1,400 metres above sea level.",
+        "plus": "Its summit, Thabana Ntlenyana, reaches 3,482 metres, the highest in southern Africa. The country covers about 30,000 km², roughly the size of Belgium. Its capital is Maseru, and its official languages are Southern Sotho and English.",
+        "quiz": {
+          "question": "Which country completely surrounds Lesotho?",
+          "choix": [
+            "South Africa",
+            "Botswana",
+            "Mozambique",
+            "Namibia"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quel pays entoure entièrement le Lesotho ?",
+        "choix": [
+          "L’Afrique du Sud",
+          "Le Botswana",
+          "Le Mozambique",
+          "La Namibie"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "mot",
+      "titre": "Limoger",
+      "texte": "« Limoger » quelqu’un, c’est lui retirer son poste élevé. Le verbe vient de Limoges : en 1914, le maréchal Joffre y assigna à résidence des officiers généraux qu’il avait écartés.",
+      "plus": "Le mot apparaît en 1916. Limoges était alors le chef-lieu de la 12e région militaire. Réservé à l’origine aux officiers généraux, il s’emploie par analogie pour toute personne occupant une haute fonction. On parle aussi de « limogeage ».",
+      "source": {
+        "nom": "Wiktionnaire",
+        "url": "https://fr.wiktionary.org/wiki/limoger"
+      },
+      "en": {
+        "titre": "The French verb “limoger”",
+        "texte": "In French, to “limoger” someone is to remove them from a high position. The verb comes from the city of Limoges: in 1914, Marshal Joffre placed generals he had dismissed under house arrest there.",
+        "plus": "The word appeared in 1916. Limoges was then the headquarters of the 12th military region. First used for general officers, it now applies by analogy to anyone holding a senior post. The noun is “limogeage”.",
+        "quiz": {
+          "question": "Which city gave French the verb “limoger”?",
+          "choix": [
+            "Limoges",
+            "Limoux",
+            "Lille",
+            "Lyon"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "De quelle ville vient le verbe « limoger » ?",
+        "choix": [
+          "Limoges",
+          "Limoux",
+          "Lille",
+          "Lyon"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "livre",
+      "titre": "Proust à ses frais",
+      "texte": "« Longtemps, je me suis couché de bonne heure. » Ainsi commence « Du côté de chez Swann » de Marcel Proust, refusé par plusieurs éditeurs et publié en 1913 à ses propres frais.",
+      "plus": "C’est Bernard Grasset qui l’imprime, aux frais de l’auteur. En 1917, Proust passe chez Gallimard. Le livre contient la scène la plus célèbre de son œuvre : le goût d’une madeleine trempée dans du thé fait soudain resurgir l’enfance du narrateur à Combray.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Du_c%C3%B4t%C3%A9_de_chez_Swann"
+      },
+      "en": {
+        "titre": "Proust paid to be published",
+        "texte": "“For a long time, I went to bed early.” So begins Marcel Proust’s “Swann’s Way”, turned down by several publishers and printed in 1913 at the author’s own expense.",
+        "plus": "Bernard Grasset published it, with Proust footing the bill. In 1917, Proust moved to Gallimard. The book contains his most famous scene: the taste of a madeleine dipped in tea suddenly brings back the narrator’s childhood in Combray.",
+        "quiz": {
+          "question": "Which cake awakens the narrator’s memories in “Swann’s Way”?",
+          "choix": [
+            "A madeleine",
+            "A financier",
+            "An éclair",
+            "A macaron"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quel gâteau réveille les souvenirs du narrateur dans « Du côté de chez Swann » ?",
+        "choix": [
+          "Une madeleine",
+          "Un financier",
+          "Un éclair",
+          "Un macaron"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "citation",
+      "titre": "Pascal et le cœur",
+      "texte": "« Le cœur a ses raisons que la raison ne connaît point. » Blaise Pascal, dans les « Pensées ».",
+      "plus": "La phrase joue sur deux sens du mot « raison » : les motifs du cœur, et la faculté de raisonner. Elle est souvent citée à propos de l’amour.",
+      "source": {
+        "nom": "Wikiquote",
+        "url": "https://fr.wikiquote.org/wiki/Blaise_Pascal"
+      },
+      "en": {
+        "titre": "Pascal and the heart",
+        "texte": "“The heart has its reasons which reason does not know.” Blaise Pascal, in the “Pensées”.",
+        "plus": "The line plays on two meanings of “reason”: the motives of the heart, and the faculty of reasoning. It is often quoted about love.",
+        "quiz": {
+          "question": "Who wrote “The heart has its reasons which reason does not know”?",
+          "choix": [
+            "Blaise Pascal",
+            "René Descartes",
+            "Voltaire",
+            "La Rochefoucauld"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Qui a écrit « Le cœur a ses raisons que la raison ne connaît point » ?",
+        "choix": [
+          "Blaise Pascal",
+          "René Descartes",
+          "Voltaire",
+          "La Rochefoucauld"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "philosophie",
+      "titre": "Le rasoir d’Ockham",
+      "texte": "Entre plusieurs explications, commence par la plus simple, sans ajouter d’hypothèses inutiles. Ce principe porte le nom de Guillaume d’Ockham, un franciscain anglais du XIVe siècle.",
+      "plus": "Des bruits de sabots ? Pense d’abord à un cheval plutôt qu’à un zèbre, si tu n’es pas dans la savane. Le rasoir ne dit pas ce qui est vrai, seulement quoi examiner en premier. L’idée est plus ancienne qu’Ockham : on la trouve déjà chez Aristote.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Rasoir_d%27Ockham"
+      },
+      "en": {
+        "titre": "Ockham’s razor",
+        "texte": "Among several explanations, start with the simplest one, without adding needless assumptions. The principle is named after William of Ockham, an English Franciscan of the 14th century.",
+        "plus": "Hear hoofbeats? Think of a horse before a zebra, unless you are on the savannah. The razor does not say what is true, only what to examine first. The idea is older than Ockham: it can already be found in Aristotle.",
+        "quiz": {
+          "question": "What does Ockham’s razor recommend?",
+          "choix": [
+            "Favouring the simplest explanation",
+            "Doubting everything we see",
+            "Following the majority view",
+            "Multiplying hypotheses"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Que recommande le rasoir d’Ockham ?",
+        "choix": [
+          "De privilégier l’explication la plus simple",
+          "De douter de tout ce que l’on voit",
+          "De suivre l’avis du plus grand nombre",
+          "De multiplier les hypothèses"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "nourriture",
+      "titre": "La pêche Melba",
+      "texte": "Le chef Auguste Escoffier, au Savoy de Londres, crée ce dessert en l’honneur de la cantatrice Nellie Melba : des pêches pochées, de la glace à la vanille et des framboises.",
+      "plus": "Escoffier voulait la remercier après l’avoir entendue chanter « Lohengrin ». La première présentation comprenait un cygne taillé dans la glace, d’où le nom de « pêche au cygne ». Le dessert devient la « pêche Melba » à l’ouverture du Carlton de Londres, en 1899.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/P%C3%AAche_Melba"
+      },
+      "en": {
+        "titre": "Peach Melba",
+        "texte": "Chef Auguste Escoffier, at the Savoy in London, created this dessert in honour of the singer Nellie Melba: poached peaches, vanilla ice cream and raspberries.",
+        "plus": "Escoffier wanted to thank her after hearing her sing “Lohengrin”. The first presentation included a swan carved from ice, hence the name “peach with a swan”. The dessert became “Peach Melba” when the Carlton opened in London in 1899.",
+        "quiz": {
+          "question": "Which chef created Peach Melba?",
+          "choix": [
+            "Auguste Escoffier",
+            "Paul Bocuse",
+            "Antonin Carême",
+            "Gaston Lenôtre"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quel chef a créé la pêche Melba ?",
+        "choix": [
+          "Auguste Escoffier",
+          "Paul Bocuse",
+          "Antonin Carême",
+          "Gaston Lenôtre"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "voyage",
+      "titre": "Pétra, au bout du défilé",
+      "texte": "En Jordanie, on entre à Pétra par le Siq, un étroit canyon d’environ 1,5 km. Au bout surgit la Khazneh, une grande façade sculptée dans la roche, sans doute un tombeau royal.",
+      "plus": "Capitale des Nabatéens, la cité s’enrichissait grâce aux caravanes chargées d’encens et d’épices. Dans ce lieu aride, des barrages, des aqueducs et près de 200 citernes recueillaient l’eau. Le Suisse Jean Louis Burckhardt la fit connaître aux Occidentaux en 1812.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/P%C3%A9tra"
+      },
+      "en": {
+        "titre": "Petra, at the end of the gorge",
+        "texte": "In Jordan, you enter Petra through the Siq, a narrow canyon about 1.5 km long. At the end appears the Khazneh, a great façade carved into the rock, probably a royal tomb.",
+        "plus": "Capital of the Nabataeans, the city grew rich from caravans carrying incense and spices. In this arid place, dams, aqueducts and nearly 200 cisterns collected water. The Swiss explorer Jean Louis Burckhardt made it known to Westerners in 1812.",
+        "quiz": {
+          "question": "Which people made Petra their capital?",
+          "choix": [
+            "The Nabataeans",
+            "The Phoenicians",
+            "The Hittites",
+            "The Assyrians"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quel peuple avait fait de Pétra sa capitale ?",
+        "choix": [
+          "Les Nabatéens",
+          "Les Phéniciens",
+          "Les Hittites",
+          "Les Assyriens"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "question",
+      "titre": "Changerais-tu d’avis ?",
+      "texte": "Pense à une conviction à laquelle tu tiens beaucoup. Qu’est-ce qui pourrait te faire changer d’avis ? Et si rien ne le pouvait, qu’est-ce que cela dirait d’elle ?",
+      "en": {
+        "titre": "Would you change your mind?",
+        "texte": "Think of a belief you care deeply about. What could make you change your mind? And if nothing could, what would that say about it?"
+      }
+    }
+  ]
+}
