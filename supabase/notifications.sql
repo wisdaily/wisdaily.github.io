@@ -106,7 +106,7 @@ to anon;
 -- Toutes les 10 minutes entre 5 h et 14 h UTC : couvre 7 h à 14 h à Paris, été comme hiver.
 select cron.schedule('notifications-du-matin', '*/10 5-13 * * *', 'select interne.envoi_du_matin()');
 
--- L'alerte du créateur : à partir de 7 h 40, si l'édition du jour n'est pas en ligne, ses appareils abonnés
+-- L'alerte du créateur : à partir de 7 h 50, après la 2e tentative de 7 h 30, si l'édition du jour n'est pas en ligne, ses appareils abonnés
 -- sont prévenus, une seule fois. « createurs » se remplit à la main, avec l'identifiant de ses joueurs.
 create table interne.createurs (joueur_id uuid primary key references public.joueurs on delete cascade);
 create table interne.alertes (jour date primary key, envoyee_le timestamptz not null default now());
@@ -116,7 +116,7 @@ alter table interne.alertes enable row level security;
 create function interne.surveiller_edition() returns void
 language plpgsql security definer set search_path = '' as $$
 begin
-  if interne.heure_paris() between '07:40' and '09:05'
+  if interne.heure_paris() between '07:50' and '09:05'
      and not exists (select 1 from interne.alertes where jour = interne.aujourdhui()) then
     perform interne.appeler_envoi(jsonb_build_object('alerte', interne.aujourdhui()));
   end if;
